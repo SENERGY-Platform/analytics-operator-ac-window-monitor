@@ -93,6 +93,15 @@ public class AcWindowMonitor extends BaseOperator {
         message.output("ok", true);
     }
 
+    /**
+     * The output is stamped with the processing time and depends on the other windows and the AC state, so the
+     * output of the corrected point cannot be addressed. A correction is ignored.
+     */
+    @Override
+    public void correct(Message message) {
+        System.out.println("Ignoring correction (output time is the processing time), deletion: " + message.isDeletion());
+    }
+
     @Override
     public Message configMessage(Message message) {
         message.addFlexInput("window");
